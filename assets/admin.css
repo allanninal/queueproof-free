@@ -1,0 +1,196 @@
+/* Queueproof admin.
+ *
+ * Severity colours are WordPress's own admin palette, not a new one: a
+ * merchant who has seen Payoutproof, Driftproof or Chargeproof should not
+ * have to learn a fourth scale. S1 red, S2 amber, S3 blue, S4 grey.
+ */
+
+.qp-wrap { max-width: 1000px; }
+
+.qp-headline {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	padding: 18px 20px;
+	margin: 16px 0 6px;
+	border-radius: 6px;
+	border-left: 4px solid #8c8f94;
+	background: #fff;
+	box-shadow: 0 1px 1px rgba(0, 0, 0, .04);
+}
+
+.qp-headline strong { font-size: 18px; }
+.qp-headline span { color: #50575e; }
+
+.qp-headline--running { border-left-color: #1e6b28; }
+.qp-headline--stopped { border-left-color: #a6383c; }
+/* Grey, not green. "Could not read" must never look like a pass. */
+.qp-headline--unknown { border-left-color: #8c8f94; background: #f6f7f7; }
+
+.qp-when { color: #646970; margin: 0 0 18px; }
+
+.qp-stats {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+	gap: 10px;
+	margin-bottom: 24px;
+}
+
+.qp-stat {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 12px 14px;
+}
+
+.qp-stat b { display: block; font-size: 22px; font-variant-numeric: tabular-nums; }
+.qp-stat span { color: #646970; font-size: 12px; }
+
+.qp-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	padding: 16px 18px;
+	margin-bottom: 18px;
+}
+
+.qp-card--ok { border-left: 4px solid #1e6b28; }
+
+.qp-findings { display: flex; flex-direction: column; gap: 10px; margin-bottom: 26px; }
+
+.qp-finding {
+	display: flex;
+	gap: 12px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left-width: 4px;
+	border-radius: 6px;
+	padding: 14px 16px;
+}
+
+.qp-finding--s1 { border-left-color: #a6383c; }
+.qp-finding--s2 { border-left-color: #8a6216; }
+.qp-finding--s3 { border-left-color: #1d4f7c; }
+.qp-finding--s4 { border-left-color: #8c8f94; }
+
+.qp-sev {
+	flex: none;
+	align-self: flex-start;
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: .04em;
+	padding: 2px 8px;
+	border-radius: 999px;
+}
+
+.qp-sev--s1 { background: #fbecec; color: #a6383c; }
+.qp-sev--s2 { background: #fbf2df; color: #8a6216; }
+.qp-sev--s3 { background: #eaf2fa; color: #1d4f7c; }
+.qp-sev--s4 { background: #f0f0f1; color: #50575e; }
+
+.qp-summary { margin: 0 0 6px; }
+.qp-money { margin: 0 0 8px; font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.qp-evidence {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	gap: 4px 16px;
+	margin: 0;
+	font-size: 12px;
+}
+
+.qp-evidence div { display: flex; gap: 6px; }
+.qp-evidence dt { color: #646970; margin: 0; }
+.qp-evidence dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.qp-coverage { margin: 0 0 24px; }
+.qp-coverage li { color: #50575e; margin-bottom: 4px; }
+.qp-coverage code { font-size: 12px; }
+.qp-broke { color: #a6383c; }
+
+.qp-scan { display: flex; align-items: center; gap: 12px; }
+.qp-hint { color: #646970; font-size: 12px; }
+
+/* The plan notice. Refused is grey, not red: refusing is the plugin working
+   correctly, and colouring it like a failure would train merchants to treat
+   the safe outcome as a problem to get around. */
+.qp-plan {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #8c8f94;
+	border-radius: 6px;
+	padding: 14px 16px;
+	margin: 16px 0;
+}
+
+.qp-plan--ready  { border-left-color: #8a6216; }
+.qp-plan--done   { border-left-color: #1e6b28; }
+
+/* The one verdict that says "this will charge the card twice". Reuses the
+   S1 red already on the findings rather than introducing a fourth red. */
+.qp-plan--danger { border-left-color: #a6383c; background: #fdf7f7; }
+
+.qp-quiet {
+	color: #646970;
+	font-size: 13px;
+}
+
+.qp-plan p { margin: 0 0 8px; }
+.qp-plan p:last-of-type { margin-bottom: 0; }
+
+.qp-reset { margin-top: 10px; }
+
+/* The paid housekeeping, below the scan button: set up once, then ignored. */
+.qp-maint {
+	display: grid;
+	grid-template-columns: repeat( auto-fit, minmax( 320px, 1fr ) );
+	gap: 16px;
+	margin-top: 24px;
+}
+
+.qp-maint .qp-card { margin: 0; }
+.qp-maint h2 { margin-top: 0; font-size: 15px; }
+
+/* Said in the alerts panel when no check is scheduled. A monitor that
+   quietly stopped being booked is worse than no monitor, and this is the
+   only place it is visible. */
+.qp-warn {
+	color: #a6383c;
+	font-size: 13px;
+}
+
+/* What is waiting, by hook. */
+.qp-backlog { margin-top: 20px; }
+.qp-backlog h2 { margin-top: 0; font-size: 15px; }
+
+.qp-hooks { width: 100%; border-collapse: collapse; }
+.qp-hooks th {
+	text-align: left;
+	font-size: 12px;
+	text-transform: uppercase;
+	letter-spacing: .04em;
+	color: #646970;
+	border-bottom: 1px solid #dcdcde;
+	padding: 6px 8px;
+}
+.qp-hooks td { padding: 8px; border-bottom: 1px solid #f0f0f1; vertical-align: top; }
+.qp-hooks .qp-n { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+.qp-hooks code { font-size: 12px; }
+
+/* A hook nothing is registered for. These can never run, whatever is done
+   to the queue, so they read differently from a plain backlog. */
+.qp-hooks .qp-orphan td { background: #fdf7f7; }
+.qp-orphan-note {
+	display: block;
+	margin-top: 3px;
+	font-size: 12px;
+	color: #a6383c;
+}
+
+/* The field note behind a finding. Quiet: it is the second thing a merchant
+   wants, after what is wrong. */
+.qp-note { margin: 6px 0 10px; font-size: 13px; }
+.qp-note a { color: #1d4f7c; }
+
+/* The free edition's one line about the paid one. */
+.qp-upsell { margin: 0 0 16px; color: #50575e; font-size: 13px; max-width: 820px; }
